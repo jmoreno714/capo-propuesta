@@ -70,7 +70,7 @@
   pintarReloj(); setInterval(pintarReloj, 60000);
 
   /* ---------- Lista ---------- */
-  var lista = leer('capo-lista', {});
+  var lista = leer('capo-lista-2811', {});
   function cantidad() { var n = 0; for (var k in lista) n += lista[k]; return n; }
   function pintarContador(salto) {
     document.querySelectorAll('.nota-lista').forEach(function (b) {
@@ -89,7 +89,7 @@
   function cambiar(id, delta) {
     var n = (lista[id] || 0) + delta;
     if (n <= 0) delete lista[id]; else lista[id] = n;
-    guardar('capo-lista', lista); pintarContador(delta > 0); marcarCarteles(); pintarCuaderno();
+    guardar('capo-lista-2811', lista); pintarContador(delta > 0); marcarCarteles(); pintarCuaderno();
   }
 
   /* ---------- Carteles ---------- */
@@ -98,7 +98,7 @@
   function cartel(o, extra) {
     var num = fmt.format(o.precio);
     var siria = o.suc === 'siria';
-    var compartirTxt = 'Mirá esta oferta de Capo: ' + o.nombre + ' ' + o.pres + ' a ' + plata(o.precio) + (siria ? ' (solo en Av. Siria)' : '') + '. Válido hasta el jueves 27/11.';
+    var compartirTxt = 'Mirá esta oferta de Capo: ' + o.nombre + ' ' + o.pres + ' a ' + plata(o.precio) + (siria ? ' (solo en Av. Siria)' : '') + '. Válido hasta el sábado 5/12.';
     return '<article class="cartel' + (extra && extra.cls ? ' ' + extra.cls : '') + '" data-id="' + o.id + '" style="--r:' + rot(o.i) + 'deg;' + cinta(o.i) + '">' +
       '<span class="cinta" aria-hidden="true"></span>' + ((o.i % 4 === 1) ? '<span class="cinta cinta-2" aria-hidden="true"></span>' : '') +
       (siria ? '<span class="estrella">' + STAR + '<span>Solo Av. Siria</span></span>' : '') +
@@ -238,7 +238,7 @@
   });
   cuad.querySelector('#enc-suc').addEventListener('change', pintarCuaderno);
   cuad.querySelector('#lista-imp').addEventListener('click', function () { window.print(); });
-  cuad.querySelector('#vaciar').addEventListener('click', function () { lista = {}; guardar('capo-lista', lista); pintarContador(); marcarCarteles(); pintarCuaderno(); });
+  cuad.querySelector('#vaciar').addEventListener('click', function () { lista = {}; guardar('capo-lista-2811', lista); pintarContador(); marcarCarteles(); pintarCuaderno(); });
   var miniLista = document.getElementById('mini-lista');
   function pintarMini() {
     if (!miniLista) return;
