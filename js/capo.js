@@ -169,19 +169,15 @@
   var cuad = document.createElement('aside');
   cuad.className = 'cuaderno'; cuad.setAttribute('aria-labelledby', 'cuad-t'); cuad.setAttribute('aria-hidden', 'true'); cuad.setAttribute('inert', '');
   cuad.innerHTML =
-    '<div class="cuaderno-cab"><h2 id="cuad-t">Mi lista</h2><button type="button" class="cerrar" aria-label="Cerrar la lista">' + ic('x') + '</button></div>' +
+    '<div class="cuaderno-cab"><h2 id="cuad-t">Mi lista</h2><p class="solo-imp">Ofertas de Autoservicio Capo, válidas hasta el ' + (+D.vigencia.hasta.slice(8, 10)) + '/' + (+D.vigencia.hasta.slice(5, 7)) + '. Tachá cada producto cuando lo pongas en el carro.</p><button type="button" class="cerrar" aria-label="Cerrar la lista">' + ic('x') + '</button></div>' +
     '<div class="cuaderno-cuerpo"><ul class="renglones"></ul>' +
-    '<div class="encargo"><label for="enc-suc">Encargá y retirá <span class="tag">Propuesta</span></label>' +
-    '<select id="enc-suc">' + D.sucursales.map(function (s) { return '<option value="' + s.id + '">' + esc(s.nombre + ' · ' + s.dir) + '</option>'; }).join('') + '</select>' +
-    '<a class="btn btn-chico" id="enc-wa" target="_blank" rel="noopener">' + ic('wa') + 'Pedir para retirar en esa sucursal</a></div>' +
     '<button type="button" class="vaciar" id="vaciar">Vaciar la lista</button>' +
     '</div>' +
     '<div class="cuaderno-pie">' +
     '<div class="total"><span>Total estimado</span><span class="monto">$0</span></div>' +
     '<p class="total-nota">Con los precios de la revista. El ticket final puede variar.</p>' +
     '<div class="pie-acciones">' +
-    '<a class="btn btn-wa" id="lista-wa" target="_blank" rel="noopener">' + ic('wa') + 'Mandar la lista por WhatsApp</a>' +
-    '<button type="button" class="btn btn-borde btn-chico" id="lista-imp">' + ic('imprimir') + 'Imprimir</button>' +
+    '<button type="button" class="btn" id="lista-imp">' + ic('imprimir') + 'Imprimir la lista</button>' +
     '<a class="btn btn-borde btn-chico" href="ofertas.html">' + ic('mas') + 'Sumar más</a>' +
     '</div>' +
     
@@ -223,11 +219,6 @@
     }
     cuad.querySelector('.monto').textContent = plata(tot);
     var vacio = !ids.length;
-    var w = cuad.querySelector('#lista-wa'), e = cuad.querySelector('#enc-wa');
-    w.href = vacio ? '#' : waLink(textoLista('Mi lista de Capo:'));
-    var s = D.sucursales.filter(function (x) { return x.id === cuad.querySelector('#enc-suc').value; })[0];
-    e.href = vacio ? '#' : waLink(textoLista('Hola Capo, quiero encargar para retirar en ' + s.nombre + ' (' + s.dir + '):'), WA);
-    [w, e].forEach(function (a) { a.toggleAttribute('aria-disabled', vacio); a.style.opacity = vacio ? 0.45 : ''; a.style.pointerEvents = vacio ? 'none' : ''; });
     cuad.querySelector('#lista-imp').disabled = vacio;
     cuad.querySelector('#vaciar').hidden = vacio;
   }
@@ -236,7 +227,6 @@
     if (m) cambiar(m.dataset.mas, 1);
     if (n) cambiar(n.dataset.menos, -1);
   });
-  cuad.querySelector('#enc-suc').addEventListener('change', pintarCuaderno);
   cuad.querySelector('#lista-imp').addEventListener('click', function () { window.print(); });
   cuad.querySelector('#vaciar').addEventListener('click', function () { lista = {}; guardar('capo-lista-2811', lista); pintarContador(); marcarCarteles(); pintarCuaderno(); });
   var miniLista = document.getElementById('mini-lista');
