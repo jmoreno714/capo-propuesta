@@ -288,7 +288,7 @@
       var l = ordenadas().map(function (s) { return { s: s, e: estado(s) }; });
       l.sort(function (a, b) { return (b.e.abierta - a.e.abierta); });
       var hay = l.some(function (x) { return x.e.abierta; });
-      mini.previousElementSibling.firstChild.nodeValue = (yo ? 'Las más cerca de vos' : (hay ? 'Abiertas ahora' : 'Ahora están cerradas')) + ' ';
+      mini.previousElementSibling.firstChild.nodeValue = (hay ? 'Abiertas ahora' : 'Ahora están cerradas') + ' ';
       mini.innerHTML = l.slice(0, 3).map(function (x) {
         return '<li><a class="farol-mini' + (x.e.abierta ? ' abierta' : '') + '" href="' + dirLink(x.s) + '" target="_blank" rel="noopener"><span class="luz" aria-hidden="true"></span><span class="txt"><strong>' + esc(x.s.nombre) + '</strong><span class="est">' + x.e.txt + '</span></span><span class="ir">Cómo llegar</span></a></li>';
       }).join('');
@@ -334,23 +334,6 @@
   }
   pintarFaroles(); pintarSucs();
   setInterval(function () { pintarFaroles(); pintarSucs(); }, 60000);
-
-  document.querySelectorAll('[data-ubicar]').forEach(function (b) {
-    var msj = document.getElementById(b.getAttribute('data-ubicar'));
-    b.addEventListener('click', function () {
-      if (!navigator.geolocation) { msj.textContent = 'Tu navegador no comparte ubicación. Elegí la sucursal de la lista.'; return; }
-      msj.textContent = 'Buscando tu ubicación…';
-      navigator.geolocation.getCurrentPosition(function (p) {
-        yo = { lat: p.coords.latitude, lng: p.coords.longitude };
-        var c = ordenadas()[0];
-        msj.textContent = 'Tu Capo más cerca es ' + c.nombre + ', ' + kmTxt(c) + '.';
-        pintarFaroles(); pintarSucs();
-        if (sl) verMapa(c);
-      }, function () {
-        msj.textContent = 'No pudimos ver tu ubicación. Revisá el permiso o elegí la sucursal de la lista.';
-      }, { timeout: 10000, maximumAge: 300000 });
-    });
-  });
 
   /* ---------- Contacto ---------- */
   var tabs = document.querySelectorAll('.pestana');
